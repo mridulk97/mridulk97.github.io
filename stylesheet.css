@@ -4,9 +4,50 @@
    publications, and a 300px right rail with the photo, links and news.
    ========================================================================== */
 
+/* One typeface for the whole page: Avenir where the device has it (Apple),
+   Lato elsewhere. Weights 500 to 700 share one face so bold text shows in both. */
+@font-face {
+  font-family: "Page Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local("Avenir-Book"), url(https://fonts.gstatic.com/s/lato/v25/S6uyw4BMUTPHjx4wXiWtFCc.woff2) format("woff2");
+}
+
+@font-face {
+  font-family: "Page Sans";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: local("Avenir-Medium"), url(https://fonts.gstatic.com/s/lato/v25/S6u9w4BMUTPHh6UVSwiPGQ3q5d0.woff2) format("woff2");
+}
+
+@font-face {
+  font-family: "Page Sans";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: local("Avenir-Heavy"), url(https://fonts.gstatic.com/s/lato/v25/S6u9w4BMUTPHh6UVSwiPGQ3q5d0.woff2) format("woff2");
+}
+
+@font-face {
+  font-family: "Page Sans";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: local("Avenir-BookOblique"), url(https://fonts.gstatic.com/s/lato/v25/S6u8w4BMUTPHjxsAXC-qNiXg7Q.woff2) format("woff2");
+}
+
+@font-face {
+  font-family: "Page Sans";
+  font-style: italic;
+  font-weight: 500 700;
+  font-display: swap;
+  src: local("Avenir-MediumOblique"), url(https://fonts.gstatic.com/s/lato/v25/S6u_w4BMUTPHjxsI5wq_Gwftx9897g.woff2) format("woff2");
+}
+
 :root {
-  --sans: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
-  --serif: "Source Serif 4", Palatino, "Palatino Linotype", "Book Antiqua", serif;
+  --sans: "Page Sans", "Segoe UI", Helvetica, Arial, sans-serif;
   --text: #222;
   --text-muted: #666;
   --accent: #1772d0;
@@ -31,7 +72,7 @@ body {
   color: var(--text);
   background: #fff;
   font-family: var(--sans);
-  font-size: 15.5px;
+  font-size: 16px;
   line-height: 1.6;
 }
 
@@ -58,25 +99,126 @@ b {
 
 h2 {
   margin: 28px 0 12px;
-  font-family: var(--serif);
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 500;
-  letter-spacing: -0.015em;
   line-height: 1.25;
 }
 
 /* Page layout */
 
+/* Name and section links, fixed at the top while scrolling */
+
+html {
+  scroll-padding-top: 64px;              /* jumped-to headings clear the bar */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid #e8e8e8;
+  background: #fff;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 1246px;
+  margin: 0 auto;
+  padding: 10px 28px;
+}
+
+.site-nav a {
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  color: var(--accent);
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--accent);
+  box-shadow: 0 2px 0 var(--accent);
+}
+
+.site-name {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.nav-links {
+  display: flex;
+  gap: 22px;
+  padding: 3px;                          /* room for the focus outline */
+  font-size: 15px;
+}
+
+/* Back to top */
+
+.to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  background: #fff;
+  color: #555;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+}
+
+.to-top[hidden] {
+  display: none;
+}
+
+.to-top:hover,
+.to-top:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.to-top svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media print {
+  .to-top {
+    display: none;
+  }
+}
+
 .page {
-  max-width: 1100px;
+  max-width: 1246px;
   margin: 0 auto;
   padding: 28px 28px 72px;
 }
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
-  column-gap: 48px;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  column-gap: 40px;
   align-items: start;
 }
 
@@ -87,10 +229,8 @@ h2 {
 .name {
   margin: 0 0 16px;
   padding-top: 8px;
-  font-family: var(--serif);
-  font-size: 36px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-size: 32px;
+  font-weight: 500;
   line-height: 1.15;
 }
 
@@ -112,6 +252,13 @@ h2 {
 }
 
 /* Right rail: photo, links and news */
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  margin-bottom: -68px;                 /* News runs on beside the Publications heading */
+}
 
 .profile {
   padding-top: 8px;
@@ -145,52 +292,171 @@ h2 {
   color: #8a8a8a;
 }
 
-.news h2 {
-  margin-top: 18px;
+/* News, after czhang0528.github.io: grouped by month, a label on each item,
+   and a scrolling box that ends level with the left column. */
+
+.news {
+  --news-line: #e8e8e8;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
 }
 
-.news ul {
+.news-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 18px 0 6px;
+}
+
+.news-head h2 {
   margin: 0;
-  padding-left: 18px;
 }
 
-.news li {
-  margin: 0 0 10px;
+.news-expand {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding-right: 8px;
+  font-size: 14px;
+}
+
+.news-expand svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.news-scroll {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0;
+  min-height: 528px;
+  contain: size;        /* the box takes its height from the left column */
+  overflow-y: auto;
+  padding-right: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: #bbb #f4f4f4;
+}
+
+.news-scroll.has-more {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 42px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 42px), transparent);
+}
+
+.news-scroll:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.news-months,
+.news-month ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.news-month {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: start;
+  border-bottom: 1px solid var(--news-line);
+}
+
+.news-month:last-child {
+  border-bottom: 0;
 }
 
 .news-date {
-  font-weight: 600;
+  position: sticky;     /* stays in view while its month scrolls past */
+  top: 0;
+  padding: 9px 0;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 24px;
+  white-space: nowrap;
 }
 
-/* "More" toggle for older news. Without JavaScript everything stays visible. */
-
-.text-toggle {
-  display: none;
-  align-items: center;
-  gap: 4px;
-  margin: 2px 0 8px;
-  padding: 4px 0;
-  border: 0;
-  background: none;
-  color: var(--accent);
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
+.news-month li {
+  padding: 9px 0;
+  font-size: 15px;
+  line-height: 24px;
 }
 
-.js .text-toggle {
-  display: inline-flex;
+.news-month li + li {
+  border-top: 1px solid var(--news-line);
 }
 
-.text-toggle:hover,
-.text-toggle:focus-visible {
-  color: var(--accent-hover);
+.news-tag {
+  display: inline-block;
+  vertical-align: 0.08em;
+  margin-right: 6px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  line-height: 14.5px;
 }
 
-.js .collapsible:not(.is-open) {
-  height: 0;
-  overflow: hidden;
-  visibility: hidden;
+.tag-paper        { background: #dce7f5; color: #294d7b; }
+.tag-award        { background: #f4e7c8; color: #775013; }
+.tag-announcement { background: #d9ebdf; color: #285b3b; }
+.tag-workshop     { background: #e6dcf1; color: #60437e; }
+.tag-talk         { background: #d7eaed; color: #285b65; }
+.tag-internship   { background: #f1dedb; color: #7d443e; }
+
+/* The full list on news.html: one line per item, labels in their own column */
+
+.news-page {
+  --news-line: #e8e8e8;
+}
+
+.news-page h1 {
+  margin: 8px 0 14px;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+@media (min-width: 641px) {
+  .news-page .news-month {
+    grid-template-columns: 78px minmax(0, 1fr);
+    column-gap: 18px;
+  }
+
+  .news-page .news-month li {
+    position: relative;
+    padding: 12px 0 12px 100px;
+    font-size: 16px;
+  }
+
+  .news-page .news-date {
+    position: static;
+    padding: 12px 0;
+    font-size: 14px;
+  }
+
+  .news-page .news-tag {
+    position: absolute;
+    top: 16px;
+    left: 0;
+    box-sizing: border-box;
+    width: 86px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .news-page .news-date {
+    position: static;
+  }
 }
 
 /* Education & experience logos */
@@ -271,7 +537,7 @@ h2 {
 
 .logo-caption {
   font-size: 13.5px;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.35;
 }
 
@@ -538,6 +804,15 @@ h2 {
   color: var(--text-muted);
 }
 
+/* Narrow laptops: give the left column more room */
+
+@media (max-width: 1100px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 330px;
+    column-gap: 32px;
+  }
+}
+
 /* Tablets and phones: one column, in reading order */
 
 @media (max-width: 900px) {
@@ -556,6 +831,17 @@ h2 {
     display: contents;
   }
 
+  .news {
+    flex: none;
+  }
+
+  .news-scroll {
+    flex: none;
+    min-height: 0;
+    max-height: 340px;
+    contain: none;
+  }
+
   .name { order: 1; }
   .profile { order: 2; }
   .intro { order: 3; margin-top: 16px; }
@@ -572,7 +858,7 @@ h2 {
     height: 168px;
   }
 
-  .news h2,
+  .news-head,
   .rest h2,
   .rest > section:first-child > h2 {
     margin-top: 26px;
@@ -614,5 +900,37 @@ h2 {
   .lightbox img {
     max-width: 96vw;
     max-height: 90vh;
+  }
+}
+
+/* Phones: links move to their own row, and scroll sideways if needed */
+
+@media (max-width: 640px) {
+  html {
+    scroll-padding-top: 82px;
+  }
+
+  .site-nav {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 8px 13px 5px;
+  }
+
+  .site-name {
+    padding: 0 3px;
+  }
+
+  .nav-links {
+    justify-content: space-between;
+    gap: 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    font-size: 13.5px;
+  }
+
+  .to-top {
+    right: 14px;
+    bottom: 14px;
   }
 }
